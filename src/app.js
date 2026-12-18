@@ -28,6 +28,10 @@ app.use(cors({ origin: config.CORS_ORIGIN === '*' ? '*' : config.CORS_ORIGIN.spl
 app.use(express.json({ limit: '1mb' }));
 app.use('/uploads', express.static(path.resolve(config.UPLOAD_DIR), { dotfiles: 'deny', index: false, maxAge: '1d' }));
 
+app.get(['/', '/api/v1'], (req, res) => res.status(200).json({
+  success: true,
+  data: { name: 'AgriConnect Rwanda API', version: '1.0.0', docs: '/api-docs', health: '/api/v1/health/ready' }
+}));
 app.get('/api/v1/health/live', (req, res) => res.status(200).json({ success: true, data: { status: 'ok' } }));
 app.get('/api/v1/health/ready', async (req, res) => {
   await pool.execute('SELECT 1');
