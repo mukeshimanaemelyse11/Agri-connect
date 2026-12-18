@@ -151,3 +151,5 @@ The included tests cover liveness, unauthorized access, validation responses, an
 - Use TLS, a managed MySQL instance, database backups, and persistent storage for `UPLOAD_DIR`. Do not commit `.env` or upload secrets to source control.
 - Run `npm ci`, `npm run db:migrate`, and `npm start` in the deployment environment. Seed the admin account only with a one-time strong password and rotate it after first use.
 - Configure the host's public URL as `API_BASE_URL`; append `/api/v1` for the base API URL. Use `/api-docs` to demonstrate the deployed endpoints.
+- Deployed backend API base url: https://app-0dda4547c08b8250.up.railway.app/api/v1
+- Deployed backend API swagger url for testing: https://app-0dda4547c08b8250.up.railway.app/api-docs/
